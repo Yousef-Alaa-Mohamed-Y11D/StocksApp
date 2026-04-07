@@ -1,0 +1,67 @@
+﻿@using StocksApp.Models
+<link href="~/index.css" rel="stylesheet" />
+@model Stock
+
+<h2 class="sr-only">Stock details for @Model.StockSymbol</h2>
+
+<div class="stock-wrapper">
+
+
+    <div class="stock-header">
+        <div class="stock-badge">
+            @Model.StockSymbol.Substring(0, Math.Min(4, Model.StockSymbol.Length))
+        </div>
+        <div>
+            <p class="stock-name">@Model.StockSymbol</p>
+            <p class="stock-sub">Live market data</p>
+        </div>
+    </div>
+
+
+    <div class="price-hero">
+        <span class="price-main">$@Model.CurrentPrice</span>
+        <span class="price-badge">Live</span>
+    </div>
+
+    <div class="metrics-grid">
+        <div class="metric-card">
+            <p class="metric-label">Open</p>
+            <p class="metric-value">$@Model.OpenPrice</p>
+        </div>
+        <div class="metric-card">
+            <p class="metric-label">Highest</p>
+            <p class="metric-value up">$@Model.HighestPrice</p>
+        </div>
+        <div class="metric-card">
+            <p class="metric-label">Lowest</p>
+            <p class="metric-value down">$@Model.LowestPrice)</p>
+        </div>
+    </div>
+
+
+    @{
+        double range = (double)(Model.HighestPrice - Model.LowestPrice);
+        double pos = range > 0
+        ? (double)(Model.CurrentPrice - Model.LowestPrice) / range * 100
+        : 50;
+    }
+    <div class="range-row">
+        <p class="range-label">Daily range</p>
+        <div class="range-bar">
+            <div class="range-fill" style="width: @pos.ToString("F0")%"></div>
+            <div class="range-dot" style="left:  @pos.ToString("F0")%"></div>
+        </div>
+        <div class="range-ends">
+            <span>Low $@Model.LowestPrice.<span>
+            <span>Current $@Model.CurrentPrice</span>
+            <span>High $@Model.HighestPrice</span>
+        </div>
+    </div>
+
+
+    <div class="actions">
+        <button class="btn-buy">Buy</button>
+        <button class="btn-watch">+ Watchlist</button>
+    </div>
+
+</div>
